@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Acervo fácil</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main class="workspace">
+    <aside class="panel panel-sidebar">
+      <h1>Acervo fácil</h1>
+
+      <form id="uploadForm" class="upload-form" novalidate>
+        <label for="filesInput" id="dropzone" class="dropzone">
+          <span class="drop-title">Selecionar arquivos</span>
+          <span class="drop-hint">.docx, .xls, .xlsx</span>
+        </label>
+
+        <input
+          id="filesInput"
+          name="files"
+          type="file"
+          accept=".docx,.xls,.xlsx"
+          multiple
+          hidden
+        />
+
+        <div id="fileList" class="file-list empty">Nenhum arquivo selecionado.</div>
+
+        <label class="checkbox-row" for="includeDuplicates">
+          <input id="includeDuplicates" name="includeDuplicates" type="checkbox" />
+          <span>Incluir duplicados no TXT final</span>
+        </label>
+
+        <button id="submitButton" class="btn-primary full" type="submit">Processar arquivos</button>
+      </form>
+
+      <a id="downloadLink" class="btn-primary full disabled" href="#" aria-disabled="true">
+        Baixar TXT consolidado
+      </a>
+
+      <p id="statusLine" class="status-line" role="status" aria-live="polite"></p>
+    </aside>
+
+    <section id="resultPanel" class="panel panel-result" aria-live="polite">
+      <div class="result-head">
+        <h2>Relatorio de Processamento</h2>
+        <span id="resultBadge" class="badge">Aguardando arquivos</span>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="kpi">
+          <p>Arquivos processados</p>
+          <strong id="kpiProcessed">0</strong>
+        </article>
+        <article class="kpi">
+          <p>Processos unicos</p>
+          <strong id="kpiUnique">0</strong>
+        </article>
+        <article class="kpi">
+          <p>Arquivos com falha</p>
+          <strong id="kpiFailed">0</strong>
+        </article>
+        <article class="kpi">
+          <p>Arquivos ignorados</p>
+          <strong id="kpiIgnored">0</strong>
+        </article>
+      </div>
+
+      <p id="outputMode" class="mode-line">Aguardando processamento.</p>
+
+      <div id="emptyState" class="empty-state">
+        Envie arquivos na barra lateral para gerar o relatorio aqui.
+      </div>
+
+      <div id="tableShell" class="table-shell hidden">
+        <table>
+          <thead>
+            <tr>
+              <th>Documento</th>
+              <th>Total de processos encontrados</th>
+              <th>Duplicados no documento</th>
+            </tr>
+          </thead>
+          <tbody id="resultsTableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="warningBlocks" class="warnings"></div>
+    </section>
+  </main>
+</body>
+</html>

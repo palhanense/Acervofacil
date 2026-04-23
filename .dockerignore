@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.git/
+.venv/
+venv/
+
+# Dados locais e documentos de entrada
+1 gra/
+2 grau/
+demais tribunais/
+documentos/
+
+# Saidas
+processos_extraidos*.txt

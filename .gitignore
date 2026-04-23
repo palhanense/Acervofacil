@@ -1,0 +1,20 @@
+﻿# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual envs
+.venv/
+venv/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+
+# Local data and generated outputs
+documentos/
+1 gra/
+2 grau/
+demais tribunais/
+processos_extraidos*.txt

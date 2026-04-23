@@ -1,0 +1,7 @@
+services:
+  extrator-web:
+    build: .
+    container_name: extrator-web
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
